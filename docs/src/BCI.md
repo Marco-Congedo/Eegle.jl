@@ -5,7 +5,7 @@ end
 
 ## BCI.jl
 
-This module implements a high-level interface to package [PosDefManifold.jl](https://github.com/Marco-Congedo/PosDefManifold.jl) to perform **machine learning** on EEG data and, particularly, brain-computer interface data, using **Riemannian geometry**. 
+This module implements a high-level interface to package [PosDefManifoldML.jl](https://github.com/Marco-Congedo/PosDefManifoldML.jl) to perform **machine learning** on EEG data and, particularly, brain-computer interface data, using **Riemannian geometry**. 
 
 Data encoding is achieved by estimating a form of covariance matrix for the EEG epochs or BCI trials.
 
