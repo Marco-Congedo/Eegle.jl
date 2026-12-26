@@ -4,7 +4,7 @@ CurrentModule = Eegle
 
 ## ERPs.jl
 
-This module implements basic tools fo the analysis of **Event-Related Potentials** (ERPs). 
+This module implements basic tools for the analysis of **Event-Related Potentials** (ERPs). 
 Many of these tools are useful for working with tagged EEG data in general, for example, with BCI data.
 
 ## Extract ERPs
@@ -53,7 +53,7 @@ the [`stim2mark`](@ref) and [`mark2stim`](@ref) functions.
     - positive: the stimulations and markers are shifted forth.
 
     ```
-    # Example with `offet=-3`; the above stimulation vector becomes
+    # Example with `offset=-3`; the above stimulation vector becomes
     [0, 0, 2, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0]
     # and the corresponding marker vectors becomes
     [[10, 15], [3]]
@@ -67,7 +67,7 @@ the [`stim2mark`](@ref) and [`mark2stim`](@ref) functions.
 !!! details "show me"
 
     The ERPs are said **overlapping** if the minimum inter-stimulus interval is shorter than the ERP window length,
-    that is, if a stimulus can be presented before the preceeding evoked response has ended.
+    that is, if a stimulus can be presented before the preceding evoked response has ended.
     In this situation, the multivariate regression (MR) method can provide better ERP estimates as compared 
     to the standard arithmetic average (AE) [Congedo2016STCP](@cite).
 
@@ -78,7 +78,7 @@ the [`stim2mark`](@ref) and [`mark2stim`](@ref) functions.
         If the ERPs are overlapping and you set `overlapping` to true, all means should be estimated at once;
         In fact, the advantage of the MR method vanishes if the means are computed individually. 
         
-        In general, do not set `overlapping` to true for computing only one mean, even if the stumulations are overlapping.
+        In general, do not set `overlapping` to true for computing only one mean, even if the stimulations are overlapping.
         In this case the AE and MR methods are equivalent, but the AE is faster and more accurate.
         
         For the same reason, do not set `overlapping` to true if the ERPs do not actually overlap.

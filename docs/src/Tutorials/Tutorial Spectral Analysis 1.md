@@ -124,8 +124,8 @@ and the spectra would be
 ![Figure 2](../assets/Fig2_Tutorial_Spectral_Analysis_1.jpg)
 
 Note that the spectra obtained using the Slepian windows are smoother and have larger lobes,
-due to the fact that they reduce the variance of the estimator at the expenses of the main lobe 
-band-width.
+due to the fact that they reduce the variance of the estimator at the expense of the main lobe 
+bandwidth.
 
 ***
 #### Code for Tutorial SA 1

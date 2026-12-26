@@ -1,6 +1,5 @@
 ```@meta
 CurrentModule = Eegle
-end
 ```
 
 ## BCI.jl

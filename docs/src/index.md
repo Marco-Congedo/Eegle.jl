@@ -29,7 +29,7 @@ then hit the 'back' keyboard key to exit the REPL package manager mode.
 ---
 
 ## —͟͟͞͞★ Quick Start
-Read the [next page](@ref "Eegle") of this documentation for general informations, then work out the [tutorials](@ref "Tutorials").
+Read the [next page](@ref "Eegle") of this documentation for general information, then work out the [tutorials](@ref "Tutorials").
 When you need a function, check its documentation and the examples given therein.
 
 ---
@@ -57,7 +57,7 @@ To contribute, please check the section [How to Contribute](@ref).
 
 ---
 
-## 🛠️ TroubleShoothing
+## 🛠️ Troubleshooting
 
 | Problem   | Solution |
 |:----------|:----------|

@@ -6,7 +6,7 @@ CurrentModule = Eegle
 
 Is the foundational building block that enables the integration of diverse
 state-of-the-art packages specifically conceived for EEG data, 
-and leveraging the powerful [Julia](https://julialang.org/) scientific eco-system.
+and leveraging the powerful [Julia](https://julialang.org/) scientific ecosystem.
 
 ![Figure 1](assets/Fig1_index.png)
 
@@ -28,7 +28,7 @@ you have access to all functions exported by all **Eegle** modules and by all re
 | [BCI.jl](@ref) | Brain-Computer Interface machine learning based on Riemannian geometry |
 | [ERPs.jl](@ref) | operations on Event-Related Potentials and BCI trials |
 | [FileSystem.jl](@ref) | manipulation of files and directories |
-| [InOut.jl](@ref) | reading and writing of data (to be moved in a seperated package)|
+| [InOut.jl](@ref) | reading and writing of data (to be moved in a separated package)|
 | [Miscellaneous.jl](@ref) | miscellaneous functions |
 | [Preprocessing.jl](@ref) | EEG preprocessing |
 | [Processing.jl](@ref) | EEG processing |
@@ -112,7 +112,7 @@ Here is a non-exhaustive list:
 
 |  Resource | Scope |
 |:-----------------------|:-----------------------|
-| [Julia Neuro](https://julianeuro.github.io/packages) | a collection of packages gor Neuroscience data  |
+| [Julia Neuro](https://julianeuro.github.io/packages) | a collection of packages for Neuroscience data  |
 | [RecurrenceAnalysis.jl](https://github.com/JuliaDynamics/RecurrenceAnalysis.jl) | recurrence plots and recurrence quantification analysis |
 | [DelayEmbeddings.jl](https://github.com/JuliaDynamics/DelayEmbeddings.jl) | delay coordinate embedding |
 | [Unfold.jl](https://github.com/unfoldtoolbox/Unfold.jl?tab=readme-ov-file) | An ecosystem for ERP analysis |
@@ -124,8 +124,8 @@ Here is a non-exhaustive list:
 Julia is a just-in-time compiled, column-major, 1-based indexing language.
 In practice, for using this package, this means that:
 - The first time you execute a function, it will be compiled. From the second on, it will go fast,
-- EEG data are organized in ``T×N`` matrices, where ``T`` and ``N`` denotes the number of samples and channels, respectively
-- `for` loops starts at 1. For indexing loops in Julia, whenever possible, you should use [eachindex](https://docs.julialang.org/en/v1/base/arrays/#Base.eachindex).
+- EEG data are organized in ``T×N`` matrices, where ``T`` and ``N`` denote the number of samples and channels, respectively
+- `for` loops start at 1. For indexing loops in Julia, whenever possible, you should use [eachindex](https://docs.julialang.org/en/v1/base/arrays/#Base.eachindex).
 
 ### ℍ and the ℍVector type
 
@@ -153,13 +153,13 @@ can turn useful.
     - MI: motor Imagery (a BCI paradigm)
     - P300: the P300 BCI paradigm
     - PCA: principal component analysis
-    - SCM: sample covariance (maximum lakelihood) estimator
+    - SCM: sample covariance (maximum likelihood) estimator
     - SVM: support-vector machine
 
 
 ## How to Contribute
 
-The reminder of this page is of interest only for contributing code and documentation.
+The remainder of this page is of interest only for contributing code and documentation.
 
 #### code conventions
 
@@ -226,7 +226,7 @@ The reminder of this page is of interest only for contributing code and document
         - functions whose name is imported from an existing external package, for example: [`mean`](@ref)
         - functions defined in the same module you are writing the documentation in.
     - For Markdown text:
-        - headings of level 1 and 2 capitalze all words
+        - headings of level 1 and 2 capitalize all words
         - headings of level 3 capitalize only the first word
         - headings of level 4 do not capitalize any words. 
 

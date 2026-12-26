@@ -1,6 +1,6 @@
 name = "Eegle"
 uuid = "1260424e-cd79-4b74-a0ea-47c69c296663"
-version = "0.3.0"
+version = "0.3.1"
 authors = ["Marco Congedo, Fahim Doumi"]
 
 [deps]
@@ -44,7 +44,7 @@ LinearAlgebra = "1"
 NPZ = "0.4"
 PermutationTests = "0.2"
 PosDefManifold = "0.5"
-PosDefManifoldML = "0.5"
+PosDefManifoldML = "0.5, 0.6"
 PrecompileSignatures = "3.0.3"
 Reexport = "1.2"
 Statistics = "1"
