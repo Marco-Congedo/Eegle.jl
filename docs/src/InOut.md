@@ -1,6 +1,5 @@
 ```@meta
 CurrentModule = Eegle
-end
 ```
 
 ## InOut.jl

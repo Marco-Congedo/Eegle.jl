@@ -19,7 +19,7 @@ The tutorial shows how to
 3. Compute the average balanced accuracy within each database using an appropriate weighting function.
 
 !!! info
-    As a MLM, the [MDM](https://marco-congedo.github.io/PosDefManifoldML.jl/stable/mdm/) Riemannian classifier employing the affine-invariant (Fisher-Rao) metric is used [barachant2012multi](@cite). As a covariance matrix estimator, the linear shrinkage estimator of [LedoitWolf2004](@cite) is used. These are state-of-the art settings used as default in **Eegle**. 
+    As a MLM, the [MDM](https://marco-congedo.github.io/PosDefManifoldML.jl/stable/mdm/) Riemannian classifier employing the affine-invariant (Fisher-Rao) metric is used [barachant2012multi](@cite). As a covariance matrix estimator, the linear shrinkage estimator of [LedoitWolf2004](@cite) is used. These are state-of-the-art settings used as default in **Eegle**. 
 
     For each session, an 8-fold stratified cross-validation is run. While doing computations, summary results per session will be printed, including the mean and standard deviation of the balanced accuracy obtained across the folds as well as the p-value of the cross-validation test-statistic.
 
@@ -31,7 +31,7 @@ Tell julia to use **Eegle**
 using Eegle
 ```
 
-Select all motor imagery databases in the *FII BCI Corpus* featuring the "feet" and "right_hand" class. 
+Select all motor imagery databases in the *FII BCI Corpus* featuring the "feet" and "right_hand" classes. 
 Within these databases, select the sessions featuring at least 30 trials for each of these classes — see [selectDB](https://fhmdmi.github.io/FIIBCIcorpus.jl/dev/Database/#FIIBCIcorpus.Database.selectDB).
 
 ```julia

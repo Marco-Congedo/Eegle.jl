@@ -3,7 +3,7 @@
 [💻 Full Code](@ref "Code for Tutorial ML 1")
 
 The goal of this tutorial is to show how Riemannian machine learning can be done using **Eegle**
-in conjunction with package [PosDefManifold.jl](https://github.com/Marco-Congedo/PosDefManifoldML.jl). 
+in conjunction with package [PosDefManifoldML.jl](https://github.com/Marco-Congedo/PosDefManifoldML.jl). 
 
 As an example, we will compare the *Augmented Covariance Matrices* method proposed in [Carrara2024ACM](@cite) to a state-of-the-art benchmark by means of cross-validations (8-fold by default) on the [`EXAMPLE_MI_1`](@ref) Motor Imagery (MI) [BCI](@ref "Acronyms") EEG file provided with **Eegle**. 
 
@@ -52,7 +52,7 @@ Done in 91 milliseconds
 .ms       : 91
 ```
 
-The average balanced accuracy across fold is given in the .avgAcc field (0.792).
+The average balanced accuracy across folds is given in the .avgAcc field (0.792).
 
 Then, let us perform the cross validation for the ACM method.
 
@@ -60,7 +60,7 @@ Then, let us perform the cross validation for the ACM method.
     ACM are obtained stacking to the EEG trials lagged versions of them before computing the sample covariance matrices. ACMs computed this way have each side of size *n × l*, where *n* is the number of electrodes and *l* is the number of lags, thus may become very large and, typically, are no longer positive-definite. Therefore, we will apply a Tikhonov regularization and a dimensionality-reduction retaining 99.9% of the explained variance (eVar=0.999). This is achieved passing a `Pipeline` object — see [here](https://marco-congedo.github.io/PosDefManifoldML.jl/stable/conditioners/). Everything else in the ACM method is the same as per the benchmark classifier.
 
 !!! note
-    ACMs encode not only the spatial distribution of brain dipolar sources, but also the *cross-covariance* between them for the embedded lags. Since after resampling the sampling rate of the data is 128, each EEG sample is spaced apart 1/128 = 7.8125 ms. We wll embed 10 lags (lags=10), thus we will be able to encode cross-covariance information up to 7.8125 * 10 = 78.125 ms. 
+    ACMs encode not only the spatial distribution of brain dipolar sources, but also the *cross-covariance* between them for the embedded lags. Since after resampling the sampling rate of the data is 128, each EEG sample is spaced apart 1/128 = 7.8125 ms. We will embed 10 lags (lags=10), thus we will be able to encode cross-covariance information up to 7.8125 * 10 = 78.125 ms. 
 
 ```julia
 pipeline = @→ Tikhonov(1e-4) Recenter(Fisher; eVar=0.999, verbose=false) 

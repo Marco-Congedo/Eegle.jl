@@ -12,7 +12,7 @@ This module implements **Processing** for EEG data.
 
 |  Function      |           Description             |
 |:-----------------------|:----------------------------------|
-| [`Eegle.Processing.filtfilt`](@ref) | digital filetring of EEG data |
+| [`Eegle.Processing.filtfilt`](@ref) | digital filtering of EEG data |
 | [`Eegle.Processing.car!`](@ref) | re-reference EEG data to the common average reference |
 | [`Eegle.Processing.globalFieldPower`](@ref) | global field power |
 | [`Eegle.Processing.globalFieldRMS`](@ref) | global field root mean square |

@@ -42,7 +42,7 @@ The file comprises trials from three classes, as it follows:
 |2 | feet | 20|
 |3 | rest | 20|
 
-Next, create an utility function to extract the EEG data of the trials for
+Next, create a utility function to extract the EEG data of the trials for
 a given `sensor`, for each class separately. For this, use the
 `trials` function of the [ERPs.jl](@ref) module.
 
@@ -78,7 +78,7 @@ C3s = [mean(𝑠.y[minb:maxb] for 𝑠 ∈ s) for s ∈ C3S]
 Czs = [mean(𝑠.y[minb:maxb] for 𝑠 ∈ s) for s ∈ CzS] 
 ```
 
-Plot the average power spectra in the three class for electrode "C3" and "Cz" separately.
+Plot the average power spectra in the three classes for electrode "C3" and "Cz" separately.
 
 ```julia
 begin
@@ -110,12 +110,12 @@ begin
 end
 
 # save the figure at 300 pixels per inch
-save("spectra.png", fig, px_per_unit = 300/96)
+save("spectra.png", fig; px_per_unit = 300/96)
 ```
 
 ![Figure 1](../assets/Fig1_Tutorial_Spectral_Analysis_2.jpg)
 
-The expected ERD (Event-Related Desynchronization) related to right-hand movement imaging is expected to be better visible at electrode "C3", which is located near the contralateral sensorimotor cortex. The effect of the ERDs is seen as a lower power during "right hand' trials as compared to "rest" trials.
+The expected ERD (Event-Related Desynchronization) related to right-hand movement imagery is better visible at electrode "C3", which is located near the contralateral sensorimotor cortex. The effect of the ERDs is seen as a lower power during "right hand" trials as compared to "rest" trials.
 
 Similarly, the expected effect of the "feet" ERD is seen at midline electrode "Cz", which is the closest to the foot area of the sensorimotor cortex.
 

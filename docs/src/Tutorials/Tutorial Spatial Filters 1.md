@@ -59,9 +59,9 @@ For most spatial filters
 - **SFA**, which stands for Slow Feature Analysis [Wiskott2002SFA](@cite): sort components data by *slowness*,
 - **MoSc** [Molgedey1994TDSEP](@cite): sort components by *autocorrelation*.
 
-As we will show, these two filters tends in general to give similar results, since slowness and autocorrelation at early lags are closely related characteristics of time-series.
+As we will show, these two filters tend in general to give similar results, since slowness and autocorrelation at early lags are closely related characteristics of time-series.
 
-> 🔍 Note that, in practice we do not compute the filters by GEVD, but by a two-step procedures, which is numerically more stable:
+> 🔍 Note that, in practice we do not compute the filters by GEVD, but by a two-step procedure, which is numerically more stable:
 > 
 > **Step 1:** Let ``\hspace{0.1cm}C=V^TDV`` be the eigenvalue-eigenvector decomposition (EVD) of ``C`` and define 
 > 
@@ -77,7 +77,7 @@ As a data example we use the [`EXAMPLE_P300_1`](@ref) example P300 BCI example f
 
 ![](../assets/banner_SF.png)
 
-Let as tell Julia the package we will need and load the data
+Let us tell Julia the package we will need and load the data
 
 ```julia
 using Eegle, EEGPlot, CairoMakie
@@ -85,7 +85,7 @@ o = readNY(EXAMPLE_P300_1) # from Eegle.InOut.jl
 X = o.X[55*o.sr:59*o.sr, :]
 ```
 
-For plotting the data we will use the [EEEPlot](https://github.com/Marco-Congedo/EEGPlot.jl) package,
+For plotting the data we will use the [EEGPlot](https://github.com/Marco-Congedo/EEGPlot.jl) package,
 which allows to plot several time series at the same time.
 
 !!! details "show the plotting function we will be using"
@@ -109,7 +109,7 @@ It is defined by [Eq.3] setting
 - ``C`` as the sample covariance matrix of ``X``
 - ``S`` as the sample covariance matrix of the first-differences of ``X``.
 
-So, here is a function to compute ``B`` and ``A`` with the two-step procedures here above:
+So, here is a function to compute ``B`` and ``A`` with the two-step procedure above:
 
 ```julia
 function sfa(X::AbstractMatrix{T};
@@ -176,7 +176,7 @@ It is again defined by [Eq.3] setting
 - ``C`` as the sample covariance matrix of ``X``
 - ``S`` as the autocovariance matrix with a lag, here taken as 1.
 
-First, let us write a function to compute ``B`` and ``A`` with the two-step procedures here above. With the exception of one line, it is identical to the function for the SFA:
+First, let us write a function to compute ``B`` and ``A`` with the two-step procedure above. With the exception of one line, it is identical to the function for the SFA:
 
 ```julia
 function mosc(X::AbstractMatrix{T};
@@ -207,7 +207,7 @@ Y = X*B # all filter components
 
 Figure 2 shows the time series of the epoch ``X`` submitted to spatial filtering in grey and
 the filter components ``Y`` in green. Note that the sign of the first component , which is, again, the one capturing the artifacts,
-this time is flipped. This is is normal, as the sign of the components is arbitrary.
+this time is flipped. This is normal, as the sign of the components is arbitrary.
 
 ![Figure 2](../assets/Fig1_Tutorial_Spatial_Filters_2.png)
 **Figure 2** *The EEG epoch used as example, along with the MoSc filter components and the filtered data obtained removing the first component*
