@@ -54,3 +54,35 @@ end;
     lowPass = 7.5)  # ignore minima due to higher frequencies
 end;
 
+## normalizeMean!
+normtol = 1e-7
+@testset "normalizeMean!" begin
+    # a small positive matrix (adds 0.1 to avoid zeros)
+    X = rand(5, 4) .+ 0.1
+
+    # -------------------------------------------------
+    # dims = 0  →  no operation (matrix should stay unchanged)
+    X0 = copy(X)
+    normalizeMean!(X0, 0)
+    @test X0 ≈ X
+
+    # -------------------------------------------------
+    # dims = 1  →  column‑wise mean = 1
+    Xcol = copy(X)
+    normalizeMean!(Xcol, 1)
+    @test all(abs.(mean(Xcol; dims=1) .- 1) .< normtol)
+
+    # -------------------------------------------------
+    # dims = 2  →  row‑wise mean = 1
+    Xrow = copy(X)
+    normalizeMean!(Xrow, 2)
+    @test all(abs.(mean(Xrow; dims=2) .- 1) .< normtol)
+
+    # -------------------------------------------------
+    # dims = 3  →  both rows & columns have mean ≈ 1
+    Xfull = copy(X)
+    normalizeMean!(Xfull, 3)
+    @test all(abs.(mean(Xfull; dims=1) .- 1) .< normtol)
+    @test all(abs.(mean(Xfull; dims=2) .- 1) .< normtol)
+end
+

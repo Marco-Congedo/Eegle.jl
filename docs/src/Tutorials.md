@@ -13,6 +13,7 @@
 
 - [Spectral Analysis](@ref)
 - [Spatial Filters](@ref)
+- [Inverse Solutions](@ref)
 - [Machine Learning](@ref) 
 
 ---------------------------------------------------------------------------------------------------------------
@@ -23,7 +24,7 @@
 - For producing figures in these tutorials we use `Makie.jl` backends and some other useful packages. Install them first by executing in the REPL:
 
 ```julia
-]add CairoMakie, GLMakie, ColorSchemes, Colors, EEGPlot
+]add CairoMakie, GLMakie, ColorSchemes, Colors, EEGPlot, CortexPlot
 ```
 
 ---------------------------------------------------------------------------------------------------------------
@@ -44,6 +45,14 @@
 |Tutorial  | Description|
 |:----|:----|
 |[Tutorial SF 1](@ref) | construct new filters based on joint diagonalization (GEVD) |
+
+### Inverse Solutions
+
+![](assets/banner_IS.png)
+
+|Tutorial  | Description|
+|:----|:----|
+|[Tutorial IS 1](@ref) | eLORETA source localization of spontaneous EEG in the frequency domain |
 
 ### Machine Learning
 

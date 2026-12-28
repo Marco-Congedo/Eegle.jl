@@ -17,6 +17,8 @@ This module implements **Processing** for EEG data.
 | [`Eegle.Processing.globalFieldPower`](@ref) | global field power |
 | [`Eegle.Processing.globalFieldRMS`](@ref) | global field root mean square |
 | [`Eegle.Processing.epoching`](@ref) | epoching of spontaneous EEG  |
+| [`Eegle.Processing.normalizeMean!`](@ref) | normalize to unit mean the rows, columns, or both of a matrix  |
+
 📖
 
 ```@docs
@@ -25,4 +27,5 @@ This module implements **Processing** for EEG data.
     Eegle.Processing.globalFieldPower
     Eegle.Processing.globalFieldRMS
     Eegle.Processing.epoching
+    Eegle.Processing.normalizeMean!
 ```
