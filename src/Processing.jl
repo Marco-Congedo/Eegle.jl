@@ -21,7 +21,8 @@ export
     globalFieldPower,
     globalFieldRMS,
     minima,
-    epoching
+    epoching,
+    normalizeMean!
 
 """
 ```julia
@@ -95,13 +96,13 @@ When it is equal to 1, we obtain the reference method "B" of [Kim2023GhostICs](@
 It should be noted that the usual CAR yields data with rank ``N-1`` and zero row means, while the method of [Kim2023GhostICs](@cite) yields
 full-rank data, but non-zero row mean. A value of ``correction`` between 0 and 1 yields intermediate situations. 
 
+**Return** the re-referenced ``X`` matrix. 
 
-**Return** the re-referenced ``X`` matrix. Note that this function change the content of ``X``, does not generate another matrix.
-If you want to keep the original data, use 
-
-```julia
-car!(copy(X))
-```
+!!! warning "Mutating"
+    The function mutates the input `X`. If you want to keep the original data, use 
+    ```julia
+    car!(copy(X))
+    ```
 
 **Examples**
 ```julia
@@ -344,6 +345,92 @@ function epoching(X::AbstractMatrix{T}, sr;
     end
 end
 
+
+"""
+```julia
+function normalizeMean!(X::AbstractMatrix{T}, 
+                        dims::Int=0;
+    maxiter::Int=100,
+    tol::Real=0.,
+    verbose::Bool=false) 
+where T<:Real
+```
+
+Mean Normalization of real matrix `X`.
+Normalize its rows, columns or both to unit mean.
+
+This is useful to normalize images of topographic maps or inverse solutions,
+for example to compute the relative power (i.e, fixed mean power across frequencies).
+
+**Arguments**
+- `X`: the matrix to be normalized. It must be real. It must hold at least two riws and two columns.
+- `dims`: if `0` (default) does not do anything (no normalization), if `1` normalise the columns, 
+if `2` normalize the rows, and if `3` normalize both the columns and the rows
+(complete normalization) by means of an iterative algorithm.
+
+**Optional Keyword Arguments** (apply only to the complete normalization case, i.e., if `dim=3`)
+- maxiter: the maximum number of iterations allowed. Default: 100
+- tol: the tolerance for the iterative complete normalization algorithm. Default: `√eps(real(eltype(X)))`
+- `verbose`: if true, the convergence reached at each iteration is printed. Defaulr: false.
+
+**Return** The `X` matrix normalized.
+
+!!! warning "Mutating"
+    The function mutates the input `X`.
+
+**Examples**
+```julia
+
+using Eegle
+
+X=abs.(randn(6144, 19))
+normalizeMean!(X, 3)
+
+```
+**See** Tutorial
+"""
+function normalizeMean!(X::AbstractMatrix{T},
+                        dims::Int=0;
+                maxiter::Int=100,
+                tol::Real=0.,
+                verbose::Bool=false) where T<:Real
+    if dims<0 || dims>3
+        throw(ArgumentError("The `dims` argument must be 0 (do nothing) 1 (cols normalization), 2 (rows normalization), or 3 (complete normalization)"))
+    elseif dims == 0
+        return X  # no operation
+    elseif dims ∈ (1,2)
+        r, c = size(X)
+        @views dims==1 ? n = [1.0/mean(X[:, j]) for j=1:c] :
+                         n = [1.0/mean(X[i, :]) for i=1:r]
+        @inbounds dims==1 ? for j=1:c X[:, j] .*= n[j] end :
+                           for i=1:r X[i, :] .*= n[i] end
+    elseif dims==3
+        r, c = size(X)
+        u = min(r, c)
+        tolerance = tol ≈ 0. ? √eps(real(eltype(X))) : tol
+        iter = 1
+        verbose && println("running Complete Normalization iterations....")
+        while true
+            conv = 0.
+            for d=1:2
+                d==1 ? n = [1.0/mean(X[:, j]) for j=1:c] :
+                       n = [1.0/mean(X[i, :]) for i=1:r]
+                conv += mean(abs.(n .- mean(n)))
+                @inbounds d==1 ? for j=1:c X[:, j] .*= n[j] end :
+                                 for i=1:r X[i, :] .*= n[i] end
+            end
+            conv /= 2
+            verbose && println("iteration: ", iter, "; convergence: ", conv)
+            overRun = iter == maxiter
+            overRun && @warn("complete normalization reached the max number of iterations before convergence:", iter)
+            conv <= tolerance || overRun ? break : nothing
+            iter += 1
+        end
+    else
+        throw(ArgumentError("the `dims` argument must be 0 (do nothing), 1, 2 or 3 (complete normalization)"))
+    end
+    return X
+end
 
 end # module
 

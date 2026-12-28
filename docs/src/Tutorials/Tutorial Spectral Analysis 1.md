@@ -16,7 +16,7 @@ This tutorial uses the [`EXAMPLE_Normative_1`](@ref) example normative EEG file 
 
 ![](../assets/banner_SA.png)
 
-Tell julia the package to be used
+Tell Julia the packages to be used
 
 ```julia
 using Eegle, GLMakie, Colors
@@ -35,6 +35,9 @@ The following functions are in **Eegle** module [InOut.jl](@ref).
 X = readASCII(EXAMPLE_Normative_1)
 
 sensors = readSensors(EXAMPLE_Normative_1_sensors)
+
+# sampling rate, chosen frequency resolution and #electrodes
+sr, fr, ne = 128, 2, length(sensors)
 ```
 
 Compute amplitude spectra (square root of the power spectra) using;
@@ -43,8 +46,6 @@ Compute amplitude spectra (square root of the power spectra) using;
 - Hann tapering windows.
 
 ```julia
-sr, fr, ne = 128, 2, length(sensors)
-
 S = spectra(X, sr, sr*fr; 
             tapering = FourierAnalysis.hann,
             func = √) # any function can be used here

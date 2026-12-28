@@ -11,13 +11,15 @@ using Reexport
                 DSP,
                 FIIBCIcorpus,
                 FourierAnalysis,
+                Leadfields,
                 LinearAlgebra,
                 NPZ,
                 PermutationTests,
                 PosDefManifold, 
                 PosDefManifoldML, 
                 Statistics,
-                StatsBase
+                StatsBase,
+                Xloreta
 
 # Module REPL text colors
 const titleFont     = "\x1b[95m"

@@ -50,6 +50,7 @@ and the qualified names `Eegle.Database.selectDB`, ... still work.
     | [DSP](https://github.com/JuliaDSP/DSP.jl) | Julia standard package for digital signal processing |
     | [FIIBCIcorpus](https://fhmdmi.github.io/FIIBCIcorpus.jl/dev/) | download, locate and select the databases of the FII BCI Corpus |
     | [FourierAnalysis](https://github.com/Marco-Congedo/FourierAnalysis.jl) | FFT-based frequency domain and time-frequency domain analysis |
+    | [Leadfields.jl](https://github.com/Marco-Congedo/Leadfields.jl) | Leadfields for EEG inverse solutions |
     | [LinearAlgebra](https://bit.ly/2W5Wq8W) | Julia standard package for matrix types and linear algebra (BLAS, LAPACK) |
     | [NPZ](https://github.com/fhs/NPZ.jl) | support for the *NPZ* (NumPy) binary data format |
     | [PermutationTests](https://github.com/Marco-Congedo/PermutationTests.jl) | low-level statistics, very fast (multiple comparison) permutation tests |
@@ -57,6 +58,7 @@ and the qualified names `Eegle.Database.selectDB`, ... still work.
     | [PosDefManifoldML](https://github.com/Marco-Congedo/PosDefManifoldML.jl) | machine learning on the manifold of positive-definite matrices |
     | [StatsBase](https://github.com/JuliaStats/StatsBase.jl) | Julia standard package for basic statistics |
     | [Statistics](https://bit.ly/2Oem3li) | Julia standard package for statistics |
+    | [Xloreta.jl](https://github.com/Marco-Congedo/Xloreta.jl) | sLORETA and eLORETA EEG distributed inverse solutions |
 
 
 ### Used but not re-exported external packages
@@ -85,8 +87,6 @@ and the qualified names `Eegle.Database.selectDB`, ... still work.
 
 |  Resource | Scope |
 |:-----------------------|:-----------------------|
-| [Leadfields.jl](https://github.com/Marco-Congedo/Leadfields.jl) | Leadfields for EEG inverse solutions |
-| [Xloreta](https://github.com/Marco-Congedo/Xloreta.jl) | sLORETA and eLORETA EEG distributed inverse solutions |
 | [Gedai](https://github.com/Marco-Congedo/Gedai) | automatic artifact correction for EEG |
 | [PeakFrequency](https://github.com/Lucreziadimarino/PeakFrequency.jl) | peak frequency and aperiodic component removal |
 
