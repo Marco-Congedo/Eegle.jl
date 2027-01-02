@@ -35,7 +35,7 @@ export  covmat,
         covtype = LShrLW,
         prototype::Union{AbstractMatrix, Nothing} = nothing,
         standardize::Bool = false,
-        lags::Int = 0,
+        lags::Union{Int, AbstractVector{<:Integer}} = 0,
         useBLAS::Bool = true,
         threaded::Bool = true,
         reg::Symbol = :rmt,
@@ -68,7 +68,7 @@ Covariance matrix estimation(s) of:
     - or any estimator from the [CovarianceEstimation.jl](https://github.com/mateuszbaran/CovarianceEstimation.jl) package.
 - `prototype`: optional matrix to be stacked to the data matrix (or matrices) to form a super-trial — see *Appendix I* in [Congedo2017Review](@cite). Default = `nothing`
 - `standardize`: if true, standardize the data matrix(ces) (global mean = 0 and global sd = 1 for each matrix) before estimating the covariance. Default = `false`
-- `lags` : if > 0, embed `lags` lags by calling the [`Eegle.Preprocessing.embedLags`](@ref) function. No lags are embedded by default.
+- `lags` : if a positive integer or a vector of integers, embed `lags` by calling the [`Eegle.Preprocessing.embedLags`](@ref) function. No lags are embedded by default.
 - `useBLAS`: optimize the SCM covariance computations using BLAS. Default = `true`
 - `threaded`: enable multi-threading across the ``k`` matrices. For (2) only. Default = `true`
 - Only for M-estimators:
@@ -132,7 +132,7 @@ function covmat(X::AbstractMatrix{T}, τ::Int = 0;
                 covtype = LShrLW,
                 prototype::Union{AbstractMatrix, Nothing} = nothing,
                 standardize::Bool = false,
-                lags::Int = 0,
+                lags::Union{Int, AbstractVector{<:Integer}} = 0,
                 useBLAS::Bool = true,
                 threaded::Bool = true, # not used. included for homogeneity with the other method
                 reg::Symbol = :rmt,
@@ -173,7 +173,7 @@ function covmat(𝐗::AbstractVector{<:AbstractArray{T}}, τ::Int = 0;
                 covtype = LShrLW, 
                 prototype::Union{AbstractMatrix, Nothing}=nothing, 
                 standardize::Bool = false, 
-                lags::Int = 0,
+                lags::Union{Int, AbstractVector{<:Integer}} = 0,
                 useBLAS:: Bool = true,
                 threaded::Bool = true, # for homogeneity with the other method
                 reg::Symbol = :rmt,
@@ -211,7 +211,7 @@ function encode(o::EEG;
     weights = :a,
     pcadim::Int = 8,
     standardize::Bool = false,
-    lags::Int = 0,
+    lags::Union{Int, AbstractVector{<:Integer}} = 0,
     tikh :: Union{Real, Int} = 0,
     useBLAS :: Bool = true,
     threaded = true,
@@ -266,7 +266,7 @@ function encode(o::EEG;
         weights = :a,
         pcadim::Int = 8,
         standardize::Bool = false,
-        lags::Int = 0,
+        lags::Union{Int, AbstractVector{<:Integer}} = 0,
         tikh :: Union{Real, Int} = 0,
         useBLAS :: Bool = true,
         threaded = true,
@@ -360,7 +360,7 @@ function crval( filename    :: AbstractString,
         weights = :a,
         pcadim      :: Int = 8,
         standardize :: Bool = false,
-        lags        :: Int = 0,
+        lags        :: Union{Int, AbstractVector{<:Integer}} = 0,
         tikh        :: Union{Real, Int} = 0,
         useBLAS     :: Bool = true,
         reg         :: Symbol = :rmt,
@@ -520,7 +520,7 @@ function crval( filename    :: AbstractString,
         weights = :a,
         pcadim      :: Int = 8,
         standardize :: Bool = false,
-        lags        :: Int = 0,
+        lags        :: Union{Int, AbstractVector{<:Integer}} = 0,
         tikh        :: Union{Real, Int} = 0,
         useBLAS     :: Bool = true,
         reg         :: Symbol = :rmt,

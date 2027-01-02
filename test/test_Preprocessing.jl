@@ -119,6 +119,7 @@ end;
     @test size(X3,1)==7
     @test length(stim3)==7
 
+    @info "The above warning(s) are triggered as part of the test."
     @test_logs (:warn,) begin
         removeSamples(X,2,copy(stim))
     end
@@ -129,31 +130,37 @@ end;
 
 end
 
-## embedLags (executed only, check visually the example)
-@testset "removeChannels                 " begin
-    X3 = randn(8, 2) # small example to see the effect
-    elX = embedLags(X3, 3)
+## embedLags
+@testset "embedLags                      " begin
+    X = float.(reshape(1:8, 4, 2))
+    O = zeros(1, 2)
 
-    @test embedLags(X3, 0) === X3
+    # no embedding
+    @test embedLags(X) === X
+    @test all(embedLags(X, lags) === X for lags in (0, Int[], [0]))
 
-    X = float.(reshape(1:8,4,2))
+    # integer lag: [X_0 X_1]
+    @test embedLags(X, 1) == [vcat(X, O) vcat(O, X)]
 
-    Y = embedLags(X,1)
+    # vector of lags: zeros and duplicates removed, sorted, input not modified
+    X3 = randn(8, 2)
+    lags = [3, 0, 1, 3]
+    part(l) = vcat(zeros(l, 2), X3, zeros(3-l, 2))
+    @test embedLags(X3, lags) == [part(0) part(1) part(3)]
+    @test lags == [3, 0, 1, 3]
+    @test embedLags(X3, 3) == embedLags(X3, 1:3)
+    @test size(embedLags(X3, 3)) == (11, 8)
 
-    @test Y[:,1:2] ==
-    [
-    0 0
-    1 5
-    2 6
-    3 7
-    ]
+    # invalid lags
+    for bad in (-1, [-1, 2], 4, [1, 4])
+        @test_throws ArgumentError embedLags(X3, bad)
+    end
 
-    @test Y[:,3:4] ==
-    [
-    1 5
-    2 6
-    3 7
-    0 0
-    ]    
+    # identical diagonal blocks and block-Toeplitz structure
+    Xc = X3 .- mean(X3; dims=1)
+    Y = embedLags(Xc, 3)
+    C = (Y' * Y) / (size(Xc, 1) - 1)
+    block(i, j) = C[2i-1:2i, 2j-1:2j]
+    @test all(block(i, i) ≈ cov(Xc) for i in 1:4)
+    @test all(block(i, j) ≈ block(i+1, j+1) for i in 1:3, j in 1:3)
 end;
-

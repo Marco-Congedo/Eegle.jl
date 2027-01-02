@@ -272,71 +272,123 @@ function removeSamples(X::AbstractMatrix{T}, what::Union{Int, Vector{S}},
     return X, Eegle.PosDefManifold.remove(stim, what), size(X, di)
 end
 
-
 """
 ```julia
-function embedLags( X::AbstractMatrix{T}, 
-                    lags = 0) 
-where T<:Real 
+function embedLags( X::AbstractMatrix{T},
+                    lags::Union{Int, AbstractVector{<:Integer}} = 0)
+where T<:Real
 ```
-Lag embedding (or delay embedding) is a technique to augment the data. Second-order statistics of the augmented data, that is, covariance or cross-spectral matrices,
+Lag embedding (or delay embedding) is a technique to augment the data. Second-order statistics of the augmented data,
+that is, covariance or cross-spectral matrices,
 hold information not only of volume conduction and instantaneous connectivity, but also of lagged connectivity.
-These matrices can be used, for example, in blind source separation
-and Riemannian classification — see for example [Carrara2024ACM](@cite). 
+These matrices can be used, for instance, in blind source separation
+and Riemannian classification — see for example [Carrara2024ACM](@cite).
 
-Lag embedding is employed in chaos theory for studying 
-dynamical systems by means of 
-[recurrence analysis](https://github.com/JuliaDynamics/RecurrenceAnalysis.jl) — see package 
+Lag embedding is employed in chaos theory for studying
+dynamical systems by means of
+[recurrence analysis](https://github.com/JuliaDynamics/RecurrenceAnalysis.jl) — see package
 [DelayEmbeddings.jl](https://github.com/JuliaDynamics/DelayEmbeddings.jl) for advanced
 delay embedding techniques.
 
-If `lags` = 0 (default), return `X` (no lag embedding).
+If `lags` = 0 (default), or `lags` is an empty vector or a vector holding only zeros, return `X` (no lag embedding).
+
+**Arguments**
+
+- `X`: the ``T \\times N`` data matrix, where ``T`` is the number of samples and ``N`` the number of channels (sensors).
+- `lags`: either an integer ``L \\geq 0``, which is equivalent to the vector `1:L`,
+  or a vector of integers ``\\geq 0``. In the latter case, zeros are eliminated
+  (the unlagged data is always the first partition), duplicates are removed and
+  the lags are sorted in increasing order; ``L`` is then the number of remaining lags.
+  The input vector is not modified.
+
+!!! warning
+    The largest lag must be smaller than ``T/2``. An `ArgumentError` is thrown if this is not the case
+    or if any lag is negative.
 
 **Description**
 
-Given the ``T×N`` EEG recording `X`, where ``T`` and ``N`` denotes the number of samples and channels (sensors), respectively, 
-and ``L>0`` `lags`, the ``T×N(L+1)`` lag-embedded data matrix is
+Given the ``T \\times N`` EEG recording `X` and a set of ``L`` lags ``\\{l_1, \\ldots, l_L\\}``,
+with ``0 < l_1 < \\cdots < l_L``, the ``(T+l_L) \\times N(L+1)`` lag-embedded data matrix is
 
 ```math
-X_{\\text{lags}} = \\left[ 
-X^{(0)} \\;\\; X^{(1)} \\;\\; \\cdots \\;\\; X^{(L)}
-\\right],
-```
-
-where, letting ``\\mathbf{0}_{A \\times B}`` the ``A \\times B`` matrix of zeros,
-for each ``l = 0, \\ldots, L``, the ``T×N`` lagged partition ``X^{(l)}`` is defined as
-
-```math
-X^{(l)} = \\left[
-\\begin{matrix}
-\\mathbf{0}_{(L - l) \\times N} \\\\
-X[1:(T - L), \\: :] \\\\
-\\mathbf{0}_{l \\times N}
-\\end{matrix}
+X_{\\text{lags}} = \\left[
+X_0 \\;\\; X_{l_1} \\;\\; \\cdots \\;\\; X_{l_L}
 \\right].
 ```
 
-Notice that the are no zeros appended to the first partition and no zeros prepended to the last partition.
-Notice also that the lag-embedded data has the same size of the input, however the last ``L`` samples are lost.
+It comprises ``L+1`` partitions: the unlagged one, ``X_0``, and one for each of the ``L`` lags.
+Notice that ``L`` is the number of lags, whereas ``l_L`` is the largest lag.
+For each ``l \\in \\{0, l_1, \\ldots, l_L\\}``, the ``(T+l_L) \\times N`` partition ``X_l`` is defined as
 
-**Return** the ``T×N(L+1)`` lag-embedded data matrix ``X_{\\text{lags}}``.
+```math
+X_l = \\left[
+\\begin{matrix}
+\\mathbf{0}_{l \\times N} \\\\
+X \\\\
+\\mathbf{0}_{(l_L - l) \\times N}
+\\end{matrix}
+\\right],
+```
+
+where ``\\mathbf{0}_{l \\times N}`` and ``\\mathbf{0}_{(l_L - l) \\times N}`` are matrices of zeros
+of dimension ``l \\times N`` and ``(l_L - l) \\times N``, respectively.
+
+Notice that there are no zeros prepended to the first partition and no zeros appended to the last partition.
+Notice also that every partition holds all ``T`` samples of `X`, thus no sample is lost.
+
+**Second-order properties**
+
+Let ``l_0 = 0``. Since no sample is lost, for ``i, j = 0, \\ldots, L``, the ``N \\times N`` block ``(i, j)``
+of ``X_{\\text{lags}}^T X_{\\text{lags}}`` depends on the lags only through the difference ``l_i - l_j``.
+As a consequence:
+
+- all diagonal blocks are identical and equal to ``X^T X``;
+- if the lags are uniformly spaced, that is, ``l_i = i \\tau``, the matrix is block-Toeplitz [Carrara2024Thesis](@cite).
+
+If the columns of `X` have zero mean, all diagonal blocks of
+``C = \\frac{1}{T-1} X_{\\text{lags}}^T X_{\\text{lags}}`` are equal to the ``N \\times N`` covariance matrix of `X`.
+Note that the divisor is ``T-1``. Standard covariance matrix functions divide by the number of rows of
+``X_{\\text{lags}}`` minus one, that is, ``T+l_L-1``, which scales the matrix by ``(T-1)/(T+l_L-1)``.
+
+**Return** the ``(T+l_L) \\times N(L+1)`` lag-embedded data matrix ``X_{\\text{lags}}``.
 
 **Example**
 ```julia
 using Eegle # or using Eegle.Preprocessing
+using Statistics
 
-X = randn(8, 2) # small example to see the effect
+X = randn(8, 2) # T=8 samples, N=2 channels
 
+# L=3 lags (1, 2, 3), largest lag 3: 11×8 matrix [X_0 X_1 X_2 X_3]
 elX = embedLags(X, 3)
+
+# L=2 lags (1, 3), largest lag 3: 11×6 matrix [X_0 X_1 X_3]
+elX = embedLags(X, [1, 3])
+
+# check the diagonal blocks
+Xc = X .- mean(X; dims=1)   # center the data (8×2)
+Y = embedLags(Xc, [1, 3])   # 11×6
+C = (Y' * Y) / (size(Xc, 1) - 1)   # 6×6
+C[1:2, 1:2] ≈ C[3:4, 3:4] ≈ C[5:6, 5:6] ≈ cov(Xc) # true
 ```
 """
-function embedLags(X::AbstractMatrix{T}, lags = 0) where T<:Real 
-    ne = size(X, 2)
-    if lags>0
-        return hcat((vcat(zeros(T, lags-l, ne), X[1:end-lags, :], zeros(T, l, ne)) for l=0:lags)...)
-    else
-        return X
+function embedLags(X::AbstractMatrix{T},
+                   lags::Union{Int, AbstractVector{<:Int}} = 0) where T<:Real
+    t, n = size(X)
+    isempty(lags) && return X
+
+    minimum(lags) ≥ 0 || throw(ArgumentError("Eegle.Preprocessing, `embedLags` function: all lags must be ≥ 0"))
+    maximum(lags) < t/2 || throw(ArgumentError("Eegle.Preprocessing, `embedLags` function: the largest lag must be smaller than T/2 = $(t/2)"))
+
+    # sorted copy of the strictly positive lags, without duplicates
+    ls = lags isa Integer ? collect(1:lags) : sort!(unique!(filter(>(0), collect(lags))))
+    isempty(ls) && return X
+
+    Y = zeros(T, t + ls[end], n * (length(ls) + 1))
+    for (k, l) in enumerate([0; ls])
+        Y[l+1:l+t, (k-1)*n+1:k*n] = X
     end
+    return Y
 end
 
 
